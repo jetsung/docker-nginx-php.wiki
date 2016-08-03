@@ -15,9 +15,10 @@
 **PS:**
 > *.ini "zend_extension = ```/usr/local/php/etc/php.d/```xxx.so, the zend_extension must use ```/usr/local/php/etc/php.d/```.
 
-
+------
 唉，英文渣的后果只能在后面补充中文了。
 
+在 v0.9.2版本后，可以更加友好地添加第三方扩展了。
 ## 怎么添加第三方扩展？
 1、如果是通过 Dockerfile 构建的镜像，您可以在```file/extension.sh```内添加扩展，就像已经存在的扩展 ```xdebug```，然后将配置信息```xdebug.ini```添加到 ```ext```这个目录；
 
