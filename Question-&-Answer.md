@@ -11,7 +11,7 @@
     Or if you have run the container, You can ```docker restart container_id```.   
 
 **PS:**
-> *.ini "zend_extension = ```/usr/local/php/etc/php.d/```xxx.so, the zend_extension must use ```/usr/local/php/etc/php.d/```.
+> *.ini "zend_extension = ```/usr/local/php/etc/php.d/```xxx.so", the zend_extension must use ```/usr/local/php/etc/php.d/```.
 
 ------
 唉，英文渣的后果只能在后面补充中文了。
