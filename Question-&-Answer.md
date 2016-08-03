@@ -25,5 +25,6 @@
 2、假如使用已经构建好的Hub镜像：
    首先必须将对应的 *.so 和 *.ini 文件添加到 ```/your_php_extension```(你的扩展文件的目录)，再运行```docker run -d -P -v /your_php_extension:/usr/local/php/etc/php.d nginx-php7```
    或者您已经运行了通过上述命令运行了容器，后续想再添加扩展，可将文件添加到你的扩展目录```/your_php_extension```，再执行```docker restart container_id```
-
+**注意：**   
+   第三方扩展添加时，前面的路径必须使用```/usr/local/php/etc/php.d/```，如："zend_extension = ```/usr/local/php/etc/php.d/```xxx.so
 
