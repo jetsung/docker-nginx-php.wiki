@@ -3,27 +3,60 @@
 
 **After version 0.9.2, You can add some extensions for nginx-php7.**   
 
-1. If you build it with dockerfile, You can add the extension to ```file/extension.sh```, then add the ini to folder```ext```, Just like xdebug.
-   
-2. If you use hub image, You can do it:   
-    Add some *.so and *.ini to /your_php_extension, then run it.    
-    ```docker run -d -P -v /your_php_extension:/usr/local/php/etc/php.d nginx-php7```   
-    Or if you have run the container, You can ```docker restart container_id```.   
+### Enabling Extensions With *.so
+Add xxx.ini to folder ```/your_php_extension_ini``` and add xxx.so to folder ```/your_php_extension_file```, then run the command:   
+```sh
+docker run --name nginx \
+-p 8080:80 -d \
+-v /your_php_extension_ini:/usr/local/php/etc/php.d \
+-v /your_php_extension_file:/data/phpext \
+skiychan/nginx-php7
+```
+in xxx.ini, "zend_extension = /data/phpext/xxx.so", the zend_extension must be use ```/data/phpext/```.   
 
-**PS:**
-> *.ini "zend_extension = ```/usr/local/php/etc/php.d/```xxx.so", the zend_extension must use ```/usr/local/php/etc/php.d/```.
+### Enabling Extensions With Source
+Also, You can add the source to ```extension.sh```. Example:   
+```
+#Add extension mongodb
+curl -Lk https://pecl.php.net/get/mongodb-1.1.8.tgz | gunzip | tar x -C /home/extension && \
+cd /home/extension/mongodb-1.1.8 && \
+/usr/local/php/bin/phpize && \
+./configure --with-php-config=/usr/local/php/bin/php-config && \
+make && make install
+```
+Add ```mongodb.ini``` to folder ```extini```:   
+```
+extension=mongodb.so
+```
 
 ------
 唉，英文渣的后果只能在后面补充中文了。
 
 在 v0.9.2版本后，可以更加友好地添加第三方扩展了。
 ## 怎么添加第三方扩展？
-1、如果是通过 Dockerfile 构建的镜像，您可以在```file/extension.sh```内添加扩展，就像已经存在的扩展 ```xdebug```，然后将配置信息```xdebug.ini```添加到 ```ext```这个目录；
+### 使用已有的 *.so 文件
+添加配置文件 xxx.ini 到文件 ```/your_php_extension_ini``` ，添加扩展文件 xxx.so 文件夹 ```/your_php_extension_file```, 执行下面的命令:   
+```sh
+docker run --name nginx \
+-p 8080:80 -d \
+-v /your_php_extension_ini:/usr/local/php/etc/php.d \
+-v /your_php_extension_file:/data/phpext \
+skiychan/nginx-php7
+```
+在 xxx.ini 文件中添加 "zend_extension = /data/phpext/xxx.so", 扩展文件夹的 zend_extension 目录必须是 ```/data/phpext/```.   
 
-2、假如使用已经构建好的Hub镜像：
-   首先必须将对应的 *.so 和 *.ini 文件添加到 ```/your_php_extension```(你的扩展文件的目录)，再运行```docker run -d -P -v /your_php_extension:/usr/local/php/etc/php.d nginx-php7```      
-   或者您已经运行了通过上述命令运行了容器，后续想再添加扩展，可将文件添加到你的扩展目录```/your_php_extension```，再执行```docker restart container_id```   
-
-**注意：**   
->第三方扩展添加时，前面的路径必须使用```/usr/local/php/etc/php.d/```，如：“zend_extension = ```/usr/local/php/etc/php.d/```xxx.so”。
+### 使用源码方式添加
+添加扩展的设置信息到到 ```extension.sh```. 比如:   
+```
+#添加 mongodb 扩展
+curl -Lk https://pecl.php.net/get/mongodb-1.1.8.tgz | gunzip | tar x -C /home/extension && \
+cd /home/extension/mongodb-1.1.8 && \
+/usr/local/php/bin/phpize && \
+./configure --with-php-config=/usr/local/php/bin/php-config && \
+make && make install
+```
+添加 mongodb 的扩展文件 ```mongodb.ini``` 到文件夹 ```extini```:   
+```
+extension=mongodb.so
+``` 
 
