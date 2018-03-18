@@ -18,18 +18,18 @@ http://104.238.223.163:8081
 ```
 docker run -d --name=nginx2 -p 443:443 -v /data/www:/data/www -v /data/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On -e PROXY_CRT=fullchain.cer -e PROXY_KEY=llk.io.key -e PROXY_DOMAIN=us2.llk.io skiychan/nginx-php7:nightly
 ```
-将证书复制到 ```/data/ssl```目录下。
-使用宿主的 ```443```端口暴露则:       
+将证书复制到 ```/data/ssl```目录下。   
+使用宿主的 ```443```端口暴露则:         
 https://us2.llk.io
 
 ------
 
-如果不使用 ```443```暴露端口，比如：
+如果不使用 ```443```暴露端口，比如：   
 ```
 docker run -d --name=nginx4 -p 8084:443 -v /data/us1:/data/www -v /data/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On -e PROXY_CRT=fullchain.cer -e PROXY_KEY=llk.io.key -e PROXY_DOMAIN=us1.llk.io skiychan/nginx-php7:nightly
 ```
-那么访问 ```https```时，必须添加端口如：   
-https://us.llk.io:8084
+那么访问 ```https```时，必须添加端口如：      
+https://us.llk.io:8084   
 
 ------
 
