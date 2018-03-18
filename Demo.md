@@ -16,10 +16,9 @@ http://104.238.223.163:8081
 
 ### 使用 ```SSL``` 证书，让网站支持 ```HTTPS```
 ```
-docker run -d --name=nginx2 -p 8082:80 -p 443:443 -v /data/www:/data/www -v /data/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On -e PROXY_CRT=fullchain.cer -e PROXY_KEY=llk.io.key -e PROXY_DOMAIN=us2.llk.io skiychan/nginx-php7:nightly
+docker run -d --name=nginx2 -p 443:443 -v /data/www:/data/www -v /data/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On -e PROXY_CRT=fullchain.cer -e PROXY_KEY=llk.io.key -e PROXY_DOMAIN=us2.llk.io skiychan/nginx-php7:nightly
 ```
-将证书复制到 ```/data/ssl```目录下。   
-PS：暂时不支持自定义端口访问。访问时依然使用 **80** 端口：   
+将证书复制到 ```/data/ssl```目录下。    
 https://us2.llk.io
 
 ------
