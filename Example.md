@@ -35,7 +35,7 @@ https://1803192.wesay.cc:38083
 
 ### 自定义扩展
 ```
-docker run --name nginx4 -p 38083:80 -d -v /data/www:/data/www -v /data/extini:/data/phpextini -v /data/extshell:/data/phpextfile skiychan/nginx-php7
+docker run --name nginx4 -p 38084:80 -d -v /data/www:/data/www -v /data/extini:/data/phpextini -v /data/extshell:/data/phpextfile skiychan/nginx-php7
 ```
 1. 在 ```/data/extini/``` 下创建文件 ```ext-swoole.ini``` ，内容为 ```extension=swoole.so```;   
 2. 在 ```/data/extshell/``` 下创建文件 ```extension.sh```(不能更改文件名)，内容如下：   
