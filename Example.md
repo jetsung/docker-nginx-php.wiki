@@ -8,7 +8,7 @@ http://104.128.69.241:38080
 
 ### 使用指定的目录作为网站访问目录
 ```
-docker run --name nginx1 -p 38081:80 -v /data/www:/data/www -d skiychan/nginx-php7
+docker run --name nginx1 -p 38081:80 -v /data/docker/www:/data/www -d skiychan/nginx-php7
 ```
 http://104.128.69.241:38081
 
