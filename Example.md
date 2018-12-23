@@ -16,7 +16,7 @@ http://104.128.69.241:38081
 
 ### 使用 ```SSL``` 证书，让网站支持 ```HTTPS```
 ```
-docker run -d --name=nginx2 -p 443:443 -v /data/docker/www:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On -e PROXY_CRT=fullchain.cer -e PROXY_KEY=wesay.cc.key -e PROXY_DOMAIN=1803191.wesay.cc skiychan/nginx-php7
+docker run -d --name=nginx2 -p 443:443 -v /data/docker/www:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On WEB_HTTPS=ON -e PROXY_CRT=fullchain.cer -e PROXY_KEY=wesay.cc.key -e PROXY_DOMAIN=1803191.wesay.cc skiychan/nginx-php7
 ```
 将证书复制到 ```/data/ssl```目录下。   
 使用宿主的 ```443```端口暴露则:         
