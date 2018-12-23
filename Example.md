@@ -34,11 +34,17 @@ https://1803191.wesay.cc
 
 如果不使用 ```443```暴露端口，比如：   
 ```
-docker run -d --name=nginx3 -p 38083:443 -v /data/docker/us2:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On -e PROXY_CRT=fullchain.cer -e PROXY_KEY=wesay.cc.key -e PROXY_DOMAIN=1803192.wesay.cc skiychan/nginx-php7
+docker run -d --name=nginx3 -p 38083:443 -v /data/docker/us2:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On WEB_HTTPS=ON -e PROXY_CRT=fullchain.cer -e PROXY_KEY=wesay.cc.key -e PROXY_DOMAIN=1803192.wesay.cc skiychan/nginx-php7
 ```
 那么访问 ```https```时，必须添加端口如：      
 https://1803192.wesay.cc:38083   
 
+#### 环境变量说明
+- PROXY_WEB: 启用域名和配置文件
+- WEB_HTTPS: ON (启用HTTPS)
+- PROXY_CRT: SSL证书公钥
+- PROXY_KEY: SSL证书私钥
+- PROXY_DOMAIN: 域名
 ------
 
 ### 自定义扩展
