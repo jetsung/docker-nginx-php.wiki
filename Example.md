@@ -2,7 +2,7 @@
 ```
 docker run --name nginx -p 38080:80 -d skiychan/nginx-php7
 ```
-http://104.128.69.241:38080
+http://107.182.23.245:38080
 
 ------
 
@@ -10,7 +10,7 @@ http://104.128.69.241:38080
 ```
 docker run --name nginx1 -p 38081:80 -v /data/docker/www:/data/www -d skiychan/nginx-php7
 ```
-http://104.128.69.241:38081
+http://107.182.23.245:38081
 
 ------
 
@@ -18,7 +18,7 @@ http://104.128.69.241:38081
 ```
 docker run --name nginx5 -p 38085:80 -e PROXY_WEB=On PROXY_DOMAIN=1803192.wesay.cc -d skiychan/nginx-php7
 ```
-http://104.128.69.241:38081
+http://1803192.wesay.cc:38085
 
 ------
 
@@ -60,4 +60,4 @@ cd /home/extension/swoole-src-4.0.4 && \
 ./configure --with-php-config=/usr/local/php/bin/php-config && \
 make && make install
 ```
-http://104.128.69.241:38084
+http://107.182.23.245:38084
