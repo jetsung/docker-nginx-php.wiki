@@ -18,7 +18,7 @@ http://107.182.23.245:38081
 ```
 docker run --name nginx5 -p 38085:80 -e PROXY_WEB=On PROXY_DOMAIN=1803192.wesay.cc -d skiychan/nginx-php7
 ```
-http://1803192.wesay.cc:38085
+http://1803195.wesay.cc:38085
 
 ------
 
