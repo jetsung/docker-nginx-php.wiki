@@ -35,7 +35,7 @@ https://443.docker.mmapp.cc
 
 如果不使用 ```443```暴露端口，比如：   
 ```
-docker run -d --name=nginx3 -p 38083:443 -v /data/docker/us2:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=ON -e WEB_HTTPS=ON -e PROXY_CRT=docker.mmapp.cc.cer -e PROXY_KEY=docker.mmapp.cc.key -e PROXY_DOMAIN=38083.docker.mmapp.cc skiychan/nginx-php7
+docker run -d --name=nginx3 -p 38083:443 -v /data/docker/www:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=ON -e WEB_HTTPS=ON -e PROXY_CRT=docker.mmapp.cc.cer -e PROXY_KEY=docker.mmapp.cc.key -e PROXY_DOMAIN=38083.docker.mmapp.cc skiychan/nginx-php7
 ```
 那么访问 ```https```时，必须添加端口如：      
 https://38083.docker.mmapp.cc:38083   
