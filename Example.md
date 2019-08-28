@@ -14,30 +14,30 @@ http://docker.mmapp.cc:38081
 
 ------
 
-### 不使用 ```HTTPS``` 方式绑定域名
+### 绑定域名
 ```
-docker run --name nginx5 -p 38085:80 -e PROXY_WEB=On PROXY_DOMAIN=1803192.docker.mmapp.cc -d skiychan/nginx-php7
+docker run --name nginx2 -p 38082:80 -e PROXY_WEB=On -e PROXY_DOMAIN=38082.docker.mmapp.cc -d skiychan/nginx-php7
 ```
-http://1803195.docker.mmapp.cc:38085
+http://docker.mmapp.cc:38082
 
 ------
 
 ### 使用 ```SSL``` 证书，让网站支持 ```HTTPS```
 ```
-docker run -d --name=nginx2 -p 443:443 -v /data/docker/www:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On WEB_HTTPS=ON -e PROXY_CRT=fullchain.cer -e PROXY_KEY=wesay.cc.key -e PROXY_DOMAIN=1803191.wesay.cc skiychan/nginx-php7
+docker run -d --name=nginx443 -p 443:443 -v /data/docker/www:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On -e WEB_HTTPS=ON -e PROXY_CRT=docker.mmapp.cc.cer -e PROXY_KEY=docker.mmapp.cc.key -e PROXY_DOMAIN=443.docker.mmapp.cc skiychan/nginx-php7
 ```
 将证书复制到 ```/data/ssl```目录下。   
 使用宿主的 ```443```端口暴露则:         
-https://1803191.wesay.cc
+https://443.docker.mmapp.cc
 
 ------
 
 如果不使用 ```443```暴露端口，比如：   
 ```
-docker run -d --name=nginx3 -p 38083:443 -v /data/docker/us2:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On WEB_HTTPS=ON -e PROXY_CRT=fullchain.cer -e PROXY_KEY=wesay.cc.key -e PROXY_DOMAIN=1803192.wesay.cc skiychan/nginx-php7
+docker run -d --name=nginx3 -p 38083:443 -v /data/docker/us2:/data/www -v /data/docker/ssl:/usr/local/nginx/conf/ssl -e PROXY_WEB=On -e WEB_HTTPS=ON -e PROXY_CRT=docker.mmapp.cc.cer -e PROXY_KEY=docker.mmapp.cc.key -e PROXY_DOMAIN=38083.docker.mmapp.cc skiychan/nginx-php7
 ```
 那么访问 ```https```时，必须添加端口如：      
-https://1803192.wesay.cc:38083   
+https://38083.docker.mmapp.cc:38083   
 
 #### 环境变量说明
 - PROXY_WEB: 启用域名和配置文件
@@ -54,10 +54,10 @@ docker run --name nginx4 -p 38084:80 -d -v /data/docker/www:/data/www -v /data/d
 1. 在 ```/data/docker/extini/``` 下创建文件 ```ext-swoole.ini``` ，内容为 ```extension=swoole.so```;   
 2. 在 ```/data/docker/extshell/``` 下创建文件 ```extension.sh```(不能更改文件名)，内容如下：   
 ```
-curl -Lk https://github.com/swoole/swoole-src/archive/v4.0.4.tar.gz | gunzip | tar x -C /home/extension && \
-cd /home/extension/swoole-src-4.0.4 && \
+curl -Lk https://github.com/swoole/swoole-src/archive/v4.4.4.tar.gz | gunzip | tar x -C /home/extension && \
+cd /home/extension/swoole-src-4.4.4 && \
 /usr/local/php/bin/phpize && \
 ./configure --with-php-config=/usr/local/php/bin/php-config && \
 make && make install
 ```
-http://107.182.23.245:38084
+http://docker.mmapp.cc:38084
