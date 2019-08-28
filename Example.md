@@ -39,6 +39,7 @@ docker run -d --name=nginx3 -p 38083:443 -v /data/docker/www:/data/www -v /data/
 ```
 那么访问 ```https```时，必须添加端口如：      
 https://38083.docker.mmapp.cc:38083   
+http://docker.mmapp.cc:38083    
 
 #### 环境变量说明
 - PROXY_WEB: 启用域名和配置文件
