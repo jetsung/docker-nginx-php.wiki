@@ -18,6 +18,7 @@ http://docker.mmapp.cc:38081
 ```
 docker run --name nginx2 -p 38082:80 -e PROXY_WEB=ON -e PROXY_DOMAIN=38082.docker.mmapp.cc -d skiychan/nginx-php7
 ```
+http://38082.docker.mmapp.cc:38082   
 http://docker.mmapp.cc:38082
 
 ------
