@@ -2,7 +2,7 @@
 ```
 docker run --name nginx -p 38080:80 -d skiychan/nginx-php7
 ```
-http://107.182.23.245:38080
+http://docker.mmapp.cc:38080
 
 ------
 
@@ -10,15 +10,15 @@ http://107.182.23.245:38080
 ```
 docker run --name nginx1 -p 38081:80 -v /data/docker/www:/data/www -d skiychan/nginx-php7
 ```
-http://107.182.23.245:38081
+http://docker.mmapp.cc:38081
 
 ------
 
 ### 不使用 ```HTTPS``` 方式绑定域名
 ```
-docker run --name nginx5 -p 38085:80 -e PROXY_WEB=On PROXY_DOMAIN=1803192.wesay.cc -d skiychan/nginx-php7
+docker run --name nginx5 -p 38085:80 -e PROXY_WEB=On PROXY_DOMAIN=1803192.docker.mmapp.cc -d skiychan/nginx-php7
 ```
-http://1803195.wesay.cc:38085
+http://1803195.docker.mmapp.cc:38085
 
 ------
 
