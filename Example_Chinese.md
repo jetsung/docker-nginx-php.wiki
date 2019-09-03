@@ -33,7 +33,7 @@ http://docker.mmapp.cc:38083
 
 ### 自定义扩展
 ```
-docker run -d -p 8084:80 \
+docker run -d -p 38084:80 \
 -v $(pwd)/wwwroot:/data/wwwroot \
 -v $(pwd)/wwwlogs:/data/wwwlogs \
 -v $(pwd)/ini:/data/server/php/ini \
