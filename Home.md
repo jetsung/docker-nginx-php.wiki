@@ -2,4 +2,4 @@ Welcome to the nginx-php7 wiki!
 
 ## Example
 - [English](Example)
-- [中文](Example_Chinese)
+- [简体中文](Example_Chinese)
