@@ -1,4 +1,4 @@
 Welcome to the nginx-php7 wiki!
 
 - [Example](Example)
-- [例子](Example_Chinexe)
+- [事例](Example_Chinese)
