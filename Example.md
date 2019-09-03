@@ -27,7 +27,8 @@ docker run -d -p 38082:80 \
 -v $(pwd)/ssl:/data/server/nginx/ssl \
 skiychan/nginx-php7
 ```       
-http://docker.mmapp.cc:38083    
+http://docker.mmapp.cc:38082    
+https://docker.mmapp.cc:38083    
 
 ------
 
