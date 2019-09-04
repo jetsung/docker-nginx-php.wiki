@@ -1,3 +1,6 @@
+这个例子基于源码:   
+[https://github.com/skiy/nginx-php7/tree/master/example](https://github.com/skiy/nginx-php7/tree/master/example)
+   
 ### 默认
 ```
 docker run -d -p 38080:80 \
