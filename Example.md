@@ -6,7 +6,8 @@ This example is based on the source code:
 docker run -d -p 38080:80 \
 skiychan/nginx-php7
 ```
-[http://docker.mmapp.cc:38080](http://docker.mmapp.cc:38080)
+- [http://docker.mmapp.cc:38080](http://docker.mmapp.cc:38080)
+- [http://sg.mmapp.cc:11410](http://sg.mmapp.cc:11410)
 
 ------
 
@@ -16,7 +17,8 @@ docker run -d -p 38081:80 \
 -v $(pwd)/wwwroot:/data/wwwroot \
 skiychan/nginx-php7
 ```
-[http://docker.mmapp.cc:38081](http://docker.mmapp.cc:38081)
+- [http://docker.mmapp.cc:38081](http://docker.mmapp.cc:38081)
+- [http://sg.mmapp.cc:11401](http://sg.mmapp.cc:11401)
 
 ------
 
@@ -30,8 +32,10 @@ docker run -d -p 38082:80 \
 -v $(pwd)/ssl:/data/server/nginx/ssl \
 skiychan/nginx-php7
 ```       
-[http://docker.mmapp.cc:38082](http://docker.mmapp.cc:38082)    
-[https://docker.mmapp.cc:38083](https://docker.mmapp.cc:38083)    
+- [http://docker.mmapp.cc:38082](http://docker.mmapp.cc:38082)      
+- [https://docker.mmapp.cc:38083](https://docker.mmapp.cc:38083)    
+- [http://sg.mmapp.cc:11402](http://sg.mmapp.cc:11402)      
+- [https://sg.mmapp.cc:11403](https://sg.mmapp.cc:11403)    
 
 ------
 
@@ -53,4 +57,5 @@ cd /home/extension/swoole-src-4.4.4 && \
 ./configure --with-php-config=/usr/local/php/bin/php-config && \
 make && make install
 ```
-[http://docker.mmapp.cc:38084](http://docker.mmapp.cc:38084)
+- [http://docker.mmapp.cc:38084](http://docker.mmapp.cc:38084)
+- [http://sg.mmapp.cc:11404](http://sg.mmapp.cc:11404)
