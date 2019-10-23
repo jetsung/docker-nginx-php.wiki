@@ -6,7 +6,8 @@
 docker run -d -p 38080:80 \
 skiychan/nginx-php7
 ```
-[http://docker.mmapp.cc:38080](http://docker.mmapp.cc:38080)
+- [http://docker.mmapp.cc:38080](http://docker.mmapp.cc:38080)   
+- [http://sg.mmapp.cc:11401](http://sg.mmapp.cc:11401)
 
 ------
 
