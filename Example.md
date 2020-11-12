@@ -20,7 +20,7 @@ skiychan/nginx-php7
 
 ------
 
-### Bind the domain and the ```SSL``` certificate, make it to support ```HTTPS``.
+### Bind the domain and the ```SSL``` certificate, make it to support ```HTTPS```.
 ```
 docker run -d -p 38082:80 \
 -p 38083:443 \
@@ -31,6 +31,7 @@ docker run -d -p 38082:80 \
 skiychan/nginx-php7
 ```       
 - [http://docker.mmapp.cc:38082](http://docker.mmapp.cc:38082)        
+- [https://docker.mmapp.cc:38083](https://docker.mmapp.cc:38083)    
 
 ------
 
