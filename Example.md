@@ -1,5 +1,40 @@
 This example is based on the source code:   
-[https://github.com/skiy/nginx-php7/tree/master/example](https://github.com/skiy/nginx-php7/tree/master/example)
+[https://github.com/skiy/nginx-php7/tree/main/example](https://github.com/skiy/nginx-php7/tree/main/example)
+
+### Docker-Compose
+```yaml
+version: '3'
+services:
+  p38080:
+    image: skiychan/nginx-php7:latest
+    ports:
+      - "38080:80"
+  p38081:
+    image: skiychan/nginx-php7:latest
+    volumes:
+      - ./wwwroot:/data/wwwroot
+    ports:
+      - "38081:80"
+  p38082:
+    image: skiychan/nginx-php7:latest
+    volumes:
+      - ./wwwroot:/data/wwwroot
+      - ./wwwlogs:/data/wwwlogs
+      - ./vhost:/data/server/nginx/vhost
+      - ./ssl:/data/server/nginx/ssl
+    ports:
+      - "38082:80"
+      - "38083:443"
+  p38084:
+    image: skiychan/nginx-php7:latest
+    volumes:
+      - ./wwwroot:/data/wwwroot
+      - ./wwwlogs:/data/wwwlogs
+      - ./ini:/data/server/php/ini
+      - ./extension:/data/server/php/extension
+    ports:
+      - "38084:80"
+```
 
 ### Default
 ```
@@ -47,8 +82,8 @@ skiychan/nginx-php7
 1. Create the file ```ext-swoole.ini``` in the ```/$(pwd)/ini/``` directory: ```extension=swoole.so```      
 2. Create a file ```extension.sh``` in the ```$(pwd)/extension/``` directory (you cannot change the file name):   
 ```
-curl -Lk https://github.com/swoole/swoole-src/archive/v4.4.4.tar.gz | gunzip | tar x -C /home/extension && \
-cd /home/extension/swoole-src-4.4.4 && \
+curl -Lk https://github.com/swoole/swoole-src/archive/v4.7.0.tar.gz | gunzip | tar x -C /home/extension && \
+cd /home/extension/swoole-src-4.7.0 && \
 /usr/local/php/bin/phpize && \
 ./configure --with-php-config=/usr/local/php/bin/php-config && \
 make && make install
