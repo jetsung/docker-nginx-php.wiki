@@ -1,5 +1,5 @@
 This example is based on the source code:   
-[https://github.com/skiy/nginx-php7/tree/main/example](https://github.com/skiy/nginx-php7/tree/main/example)
+[https://github.com/skiychan/docker-nginx-php7/tree/main/example](https://github.com/skiychan/docker-nginx-php7/tree/main/example)
 
 ### Docker-Compose
 ```yaml
