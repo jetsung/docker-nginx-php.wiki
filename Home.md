@@ -1,4 +1,4 @@
-Welcome to the nginx-php7 wiki!
+Welcome to the nginx-php wiki!
 
 ## Example
 - [English](Example)
