@@ -1,22 +1,22 @@
 This example is based on the source code:   
-[https://github.com/skiychan/docker-nginx-php7/tree/main/example](https://github.com/skiychan/docker-nginx-php7/tree/main/example)
+[https://github.com/flydo/docker-nginx-php/tree/main/example](https://github.com/flydo/docker-nginx-php/tree/main/example)
 
 ### Docker-Compose
 ```yaml
 version: '3'
 services:
   p38080:
-    image: skiychan/nginx-php7:latest
+    image: devcto/nginx-php:latest
     ports:
       - "38080:80"
   p38081:
-    image: skiychan/nginx-php7:latest
+    image: devcto/nginx-php:latest
     volumes:
       - ./wwwroot:/data/wwwroot
     ports:
       - "38081:80"
   p38082:
-    image: skiychan/nginx-php7:latest
+    image: devcto/nginx-php:latest
     volumes:
       - ./wwwroot:/data/wwwroot
       - ./wwwlogs:/data/wwwlogs
@@ -26,7 +26,7 @@ services:
       - "38082:80"
       - "38083:443"
   p38084:
-    image: skiychan/nginx-php7:latest
+    image: devcto/nginx-php:latest
     volumes:
       - ./wwwroot:/data/wwwroot
       - ./wwwlogs:/data/wwwlogs
@@ -39,7 +39,7 @@ services:
 ### Default
 ```
 docker run -d -p 38080:80 \
-skiychan/nginx-php7
+devcto/nginx-php
 ```
 - [http://docker.222029.xyz:38080](http://docker.222029.xyz:38080)
 
@@ -49,7 +49,7 @@ skiychan/nginx-php7
 ```
 docker run -d -p 38081:80 \
 -v $(pwd)/wwwroot:/data/wwwroot \
-skiychan/nginx-php7
+devcto/nginx-php
 ```
 - [http://docker.222029.xyz:38081](http://docker.222029.xyz:38081)
 
@@ -63,7 +63,7 @@ docker run -d -p 38082:80 \
 -v $(pwd)/wwwlogs:/data/wwwlogs \
 -v $(pwd)/vhost:/data/server/nginx/vhost \
 -v $(pwd)/ssl:/data/server/nginx/ssl \
-skiychan/nginx-php7
+devcto/nginx-php
 ```       
 - [http://docker.222029.xyz:38082](http://docker.222029.xyz:38082)        
 - [https://docker.222029.xyz:38083](https://docker.222029.xyz:38083)    
@@ -77,7 +77,7 @@ docker run -d -p 38084:80 \
 -v $(pwd)/wwwlogs:/data/wwwlogs \
 -v $(pwd)/ini:/data/server/php/ini \
 -v $(pwd)/extension:/data/server/php/extension \
-skiychan/nginx-php7
+devcto/nginx-php
 ```
 1. Create the file ```ext-swoole.ini``` in the ```/$(pwd)/ini/``` directory: ```extension=swoole.so```      
 2. Create a file ```extension.sh``` in the ```$(pwd)/extension/``` directory (you cannot change the file name):   
