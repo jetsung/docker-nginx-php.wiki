@@ -1,4 +1,4 @@
 Welcome to the nginx-php wiki!
 
-## Example
+## Document
 - https://nginx-php.222029.xyz/
