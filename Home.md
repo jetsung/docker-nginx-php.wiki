@@ -1,5 +1,4 @@
 Welcome to the nginx-php wiki!
 
 ## Example
-- [English](Example)
-- [简体中文](案例)
+- https://nginx-php.222029.xyz/
