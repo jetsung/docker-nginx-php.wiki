@@ -1,9 +1,13 @@
+- https://github.com/skiy/docker-nginx-php/blob/main/extensions/imagick.sh
+
 ```bash
 #!/bin/bash
 
 if [ ! -d "/tmp/extension" ]; then mkdir /tmp/extension; fi
 
 pushd /tmp/extension
+
+dnf install libgomp -y
 
 curl -Lk https://github.com/ImageMagick/ImageMagick/archive/refs/tags/7.1.0-19.tar.gz | gunzip | tar x 
 
