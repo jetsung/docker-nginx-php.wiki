@@ -22,7 +22,7 @@ pushd $(pwd)/imagick-3.6.0
   make && make install
 
   mkdir /usr/local/php/etc/php.d
-  echo 'extension=imagick.so' > /data/server/php/ini/03-imagick.ini
+  echo 'extension=imagick.so' > /usr/local/php/etc/php.d/03-imagick.ini
 popd
 
 popd
