@@ -1,3 +1,5 @@
+- https://github.com/skiy/docker-nginx-php/blob/main/extensions/swoole.sh
+
 ```bash
 #!/bin/bash
 
