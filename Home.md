@@ -47,5 +47,5 @@ env 为是否使用 `.env`
 docker login -u xxx -p https://docker.io
 ```
 
-2、镜像不内置 `redis` 扩展，需要将 [redis.sh](https://github.com/skiy/docker-nginx-php/blob/main/extensions/redis.sh) 中的代码复制到文件 `extension.sh` 中，再使用参数 `-v` 挂载过去。多个扩展，都可以添加到此文件中。
-- 挂载方式：https://github.com/skiy/docker-nginx-php/tree/main/docs#custom-extension
+2、若需要增加自定义扩展，需要按照相应的执行代码在启动镜像时挂载到容器中。可参考 [redis.sh](https://github.com/skiy/docker-nginx-php/blob/main/extensions/redis.sh) 中的代码复制到文件 `extension.sh` 中，再使用参数 `-v` 挂载过去。多个扩展，都可以添加到此文件中。
+- 挂载教程：https://github.com/skiy/docker-nginx-php/tree/main/docs#custom-extension
